@@ -19,7 +19,7 @@ services:
     image: nginx:latest
     container_name: gestor-nginx
     ports:
-      - "8000:80"       
+      - "8000:80"
     volumes:
       - ./default.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
@@ -37,7 +37,7 @@ services:
       MYSQL_PASSWORD: gestorpass
     volumes:
       - db_data:/var/lib/mysql
-      - ./bd.sql:/docker-entrypoint-initdb.d/bd.sql
+      - ./data/bd.sql:/docker-entrypoint-initdb.d/bd.sql
     networks:
       - gestor_net
 
